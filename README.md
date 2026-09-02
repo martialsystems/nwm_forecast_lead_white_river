@@ -2,7 +2,7 @@
 
 Does NWM short-range or medium-range forecast Q beat yesterday's USGS Q at Anderson, Nora, Indianapolis, and Centerton at a locked lead?
 
-NWM medium-range mem1 +24 h (`t12z` `f024`, valid noon next day) beats yesterday at Nora, Indianapolis, and Centerton, and loses at Anderson. Short-range `f024` 404s on this archive. This is a forecast issued before the valid time, not `analysis_assim` tm00.
+NWM medium-range mem1 +24 h (`t12z` `f024`, valid noon next day) beats yesterday at Nora, Indianapolis, and Centerton, and loses at Anderson. Science `e64b20b`. Short-range `f024` 404s on this archive. This is a forecast issued before the valid time, not `analysis_assim` tm00.
 
 | Gage | Yesterday RMSE | Forecast RMSE | Bias (fcst − USGS) | n |
 |------|---------------:|--------------:|-------------------:|--:|
