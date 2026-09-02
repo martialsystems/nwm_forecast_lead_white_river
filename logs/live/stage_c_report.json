@@ -1,0 +1,97 @@
+{
+  "stage": "C",
+  "fixture": false,
+  "question": "Does NWM short-range or medium-range forecast Q beat yesterday's USGS Q at Anderson, Nora, Indianapolis, and Centerton at a locked lead?",
+  "gage_ids": [
+    "03348000",
+    "03351000",
+    "03353000",
+    "03354000"
+  ],
+  "nora_id": "03351000",
+  "n_days": 608,
+  "source": "medium_range_p24",
+  "product": "medium_range",
+  "cycle": "t12z",
+  "lead_hours": 24,
+  "fxx": "f024",
+  "window_start": "2025-01-01",
+  "window_end": "2026-08-31",
+  "v21_citation": "fa2e315",
+  "ana_citation": "4fdedca",
+  "mixed_ana_column": false,
+  "mixed_v21_table": false,
+  "gages": [
+    {
+      "id": "03348000",
+      "n_days": 604,
+      "skill": {
+        "persistence": {
+          "rmse_cfs": 813.4088558986217,
+          "mae_cfs": 192.49006622516555
+        },
+        "forecast": {
+          "rmse_cfs": 961.6209922678405,
+          "mae_cfs": 254.04644702812823
+        }
+      },
+      "bias_cfs": 11.455243595189545,
+      "forecast_beats_persistence": false
+    },
+    {
+      "id": "03351000",
+      "n_days": 603,
+      "skill": {
+        "persistence": {
+          "rmse_cfs": 1178.9014196335206,
+          "mae_cfs": 392.5074626865672
+        },
+        "forecast": {
+          "rmse_cfs": 833.1031525314669,
+          "mae_cfs": 364.9539058682748
+        }
+      },
+      "bias_cfs": 151.47793386008578,
+      "forecast_beats_persistence": true
+    },
+    {
+      "id": "03353000",
+      "n_days": 604,
+      "skill": {
+        "persistence": {
+          "rmse_cfs": 1472.2500844823471,
+          "mae_cfs": 492.6291390728477
+        },
+        "forecast": {
+          "rmse_cfs": 1200.3812153304634,
+          "mae_cfs": 566.2931028673717
+        }
+      },
+      "bias_cfs": 126.77322226361997,
+      "forecast_beats_persistence": true
+    },
+    {
+      "id": "03354000",
+      "n_days": 607,
+      "skill": {
+        "persistence": {
+          "rmse_cfs": 1769.6609546925724,
+          "mae_cfs": 688.6293245469523
+        },
+        "forecast": {
+          "rmse_cfs": 1447.6308565028085,
+          "mae_cfs": 676.7712599032835
+        }
+      },
+      "bias_cfs": -28.095802445335732,
+      "forecast_beats_persistence": true
+    }
+  ],
+  "figures": [
+    "hydrograph.png",
+    "rmse_bars.png"
+  ],
+  "n_attempted": 608,
+  "n_fetched": 607,
+  "n_holes": 1
+}
