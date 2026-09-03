@@ -17,8 +17,7 @@ Official names: White River at Anderson, IN; White River near Nora, IN; White Ri
 
 Footnotes, not columns: v2.1 retro beat yesterday only at Anderson (`fa2e315`). AnA tm00 beat yesterday at all four on this window (`4fdedca`). That does not reverse `fa2e315` and does not count as this lead.
 
-Parent v2.1: [![white_river_nwm_error](https://img.shields.io/badge/white__river__nwm__error-2e7d32?style=for-the-badge)](https://github.com/martialsystems/white_river_nwm_error)
-Parent AnA: [![nwm_ana_2025_26](https://img.shields.io/badge/nwm__ana__2025__26-2e7d32?style=for-the-badge)](https://github.com/martialsystems/nwm_ana_2025_26)
+[![NWM v2.1 vs yesterday](https://img.shields.io/badge/NWM_v2.1_vs_yesterday-2e7d32?style=for-the-badge)](https://github.com/martialsystems/white_river_nwm_error) [![NWM analysis 2025-26](https://img.shields.io/badge/NWM_analysis_2025--26-2e7d32?style=for-the-badge)](https://github.com/martialsystems/nwm_ana_2025_26)
 
 ![Figure 1. Nora forecast hydrograph](logs/live/hydrograph.png)
 
@@ -58,6 +57,4 @@ Do not use stock `/usr/bin/python3 -m pytest`. Live exits 2 if the window is emp
 | `src/nwmlead/` | Forecast fetch, skill, figures |
 | `fcstforge/` | GraphForge pin |
 
-[![Open the research console](https://img.shields.io/badge/Open_the_research_console-2e7d32?style=for-the-badge)](https://martialsystems.github.io/indiana_wx_pages/)
-
-Write-up: [![White River Q](https://img.shields.io/badge/White_River_Q-2e7d32?style=for-the-badge)](https://gist.github.com/martialsystems/1104e5e47b8a04006ec694d289d43639)
+[![Open the research console](https://img.shields.io/badge/Open_the_research_console-2e7d32?style=for-the-badge)](https://martialsystems.github.io/indiana_wx_pages/) [![White River Q](https://img.shields.io/badge/White_River_Q-2e7d32?style=for-the-badge)](https://gist.github.com/martialsystems/1104e5e47b8a04006ec694d289d43639)

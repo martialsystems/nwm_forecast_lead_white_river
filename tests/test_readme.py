@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from nwmlead.claims import require_forecast_table, scan_text
-from nwmlead.config import ANA_REPO, HYDRO_GIST, INDEX_GIST, LOCKED_ANA, LOCKED_V21, QUESTION, V21_REPO
+from nwmlead.config import ANA_REPO, HYDRO_GIST, LOCKED_ANA, LOCKED_V21, QUESTION, V21_REPO
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -23,7 +23,15 @@ def test_readme_opens_with_the_question() -> None:
     assert LOCKED_ANA in text
     assert V21_REPO in text
     assert ANA_REPO in text
-    assert INDEX_GIST.split("/")[-1] in text
+    assert "Open_the_research_console-2e7d32" in text
+    assert "martialsystems.github.io/indiana_wx_pages" in text
+    assert "NWM v2.1 vs yesterday" in text
+    assert "NWM analysis 2025-26" in text
+    assert "Parent: [![" not in text
+    assert any(
+        "[![Open the research console]" in line and "[![White River Q]" in line
+        for line in text.splitlines()
+    )
     assert HYDRO_GIST.split("/")[-1] in text
     assert scan_text(text) == []
     assert "\u2014" not in text
