@@ -19,6 +19,10 @@ def _cap(n: int) -> None:
         raise FigureCapError(f"this tree stops at {MAX_FIGURES} figures")
 
 
+def _fmt_cfs(v: float) -> str:
+    return f"{int(round(float(v))):,}"
+
+
 def write_hydrograph(dest: Path, *, fit: dict[str, Any], title: str, subtitle: str) -> Path:
     require_clean(title, source="fig1_title")
     require_clean(subtitle, source="fig1_sub")
@@ -60,12 +64,16 @@ def write_rmse_bars(dest: Path, *, fit: dict[str, Any], title: str, subtitle: st
     fcst = [float(row["skill"]["forecast"]["rmse_cfs"]) for row in fit["gages"]]
     x = np.arange(len(names))
     w = 0.38
-    fig, ax = plt.subplots(figsize=(6.8, 3.8))
-    ax.bar(x - w / 2, pers, w, color="#7a7a7a", label="yesterday")
-    ax.bar(x + w / 2, fcst, w, color="#1b6ca8", label=f"{PRODUCT} +{LEAD_HOURS} h")
+    fig, ax = plt.subplots(figsize=(6.8, 4.0))
+    c0 = ax.bar(x - w / 2, pers, w, color="#7a7a7a", label="yesterday")
+    c1 = ax.bar(x + w / 2, fcst, w, color="#1b6ca8", label=f"{PRODUCT} +{LEAD_HOURS} h")
+    ax.bar_label(c0, labels=[_fmt_cfs(v) for v in pers], fontsize=7, padding=2)
+    ax.bar_label(c1, labels=[_fmt_cfs(v) for v in fcst], fontsize=7, padding=2)
     ax.set_xticks(x)
     ax.set_xticklabels(names, fontsize=9)
     ax.set_ylabel("RMSE (cfs)")
+    hi = max(max(pers), max(fcst)) if names else 1.0
+    ax.set_ylim(0, hi * 1.20)
     ax.set_title(title, fontsize=10)
     ax.legend(fontsize=7, frameon=False)
     fig.text(0.5, 0.03, subtitle, ha="center", fontsize=8)
@@ -77,19 +85,24 @@ def write_rmse_bars(dest: Path, *, fit: dict[str, Any], title: str, subtitle: st
 
 
 def write_two(log_dir: Path, *, fit: dict[str, Any]) -> list[Path]:
-    paths = [
-        write_hydrograph(
-            log_dir / "hydrograph.png",
-            fit=fit,
-            title=f"{NORA_ID} Nora: USGS, yesterday, NWM {PRODUCT} +{LEAD_HOURS} h",
-            subtitle=f"NWM {PRODUCT} +{LEAD_HOURS} h, not AnA. Persistence is yesterday 00060. cfs, not feet.",
-        ),
+    log_dir.mkdir(parents=True, exist_ok=True)
+    paths: list[Path] = []
+    if fit.get("holdout"):
+        paths.append(
+            write_hydrograph(
+                log_dir / "hydrograph.png",
+                fit=fit,
+                title=f"{NORA_ID} Nora: USGS, yesterday, NWM {PRODUCT} +{LEAD_HOURS} h",
+                subtitle=f"NWM {PRODUCT} +{LEAD_HOURS} h, not AnA. Persistence is yesterday 00060. cfs, not feet.",
+            )
+        )
+    paths.append(
         write_rmse_bars(
             log_dir / "rmse_bars.png",
             fit=fit,
             title=f"Yesterday vs NWM {PRODUCT} +{LEAD_HOURS} h RMSE",
             subtitle=f"Forecast lead +{LEAD_HOURS} h. Not analysis_assim tm00.",
-        ),
-    ]
+        )
+    )
     _cap(len(paths))
     return paths
