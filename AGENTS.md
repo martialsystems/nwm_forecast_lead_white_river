@@ -1,6 +1,6 @@
 # Agent notes: nwm_forecast_lead_white_river
 
-Public GitHub. MIT. Question: Does NWM short-range or medium-range forecast Q beat yesterday's USGS Q at Anderson, Nora, Indianapolis, and Centerton at a locked lead?
+Public GitHub. MITNC-1.0. Question: Does NWM short-range or medium-range forecast Q beat yesterday's USGS Q at Anderson, Nora, Indianapolis, and Centerton at a locked lead?
 
 Locked product: `medium_range` mem1 `t12z` `f024` (+24 h). Short-range `f024` 404s. Do not score AnA tm00 here. Do not restamp `fa2e315` or `4fdedca`. Persistence is the bar. Do not put AnA or v2.1 RMSE in this table. Do not read `p_sfha` or HAND. Pages stay off. Calumet FIM stays closed.
 
